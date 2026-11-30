@@ -60,6 +60,11 @@ class User extends Authenticatable
         return $this->hasOne(UserCryptoKey::class);
     }
 
+    public function signingKey(): HasOne
+    {
+        return $this->hasOne(UserSigningKey::class);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

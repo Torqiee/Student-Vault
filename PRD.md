@@ -1545,9 +1545,9 @@ Status: **Planned**
 
 ### Bagian 1 — Key dan Database
 
-- [ ] Buat tabel key user dan data signature PDF
-- [ ] Generate pasangan RSA key jika user belum punya
-- [ ] Simpan private key terenkripsi; simpan public key untuk verifikasi
+- [x] Buat tabel key user dan data signature PDF
+- [x] Generate pasangan RSA key jika user belum punya
+- [x] Simpan private key terenkripsi; simpan public key untuk verifikasi
 
 ### Bagian 2 — Sign PDF
 

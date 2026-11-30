@@ -52,4 +52,9 @@ class VaultFile extends Model
     {
         return $this->belongsToMany(SharedFolder::class, 'shared_folder_files')->withTimestamps();
     }
+
+    public function pdfSignature(): HasOne
+    {
+        return $this->hasOne(PdfSignature::class);
+    }
 }
