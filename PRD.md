@@ -86,6 +86,7 @@ StudentVault harus:
 12. Menyediakan evaluasi performa ketiga cipher pada tahap akhir pengembangan.
 13. Memungkinkan kolaborasi terbatas melalui Shared Folder berbasis undangan.
 14. Memungkinkan pengguna meminta akses ke data privat pengguna lain melalui persetujuan pemilik dan pengelolaan kunci yang aman.
+15. Memungkinkan pemilik file PDF menandatangani dokumennya secara digital dan memverifikasi keaslian serta integritas tanda tangan tersebut.
 
 ---
 
@@ -1017,6 +1018,34 @@ Validation MIME/type dapat diperketat berdasarkan kategori.
 
 ---
 
+## 23.1 PDF Digital Signature
+
+Pemilik file PDF dapat menandatangani dokumennya dan memverifikasi tanda tangan tersebut di StudentVault.
+
+Alur:
+
+```text
+Generate key pair (jika belum ada)
+  ↓
+Hash PDF dengan SHA-256
+  ↓
+Sign hash dengan private key pemilik
+  ↓
+Simpan hash, signature, dan public key di metadata PDF
+  ↓
+Verifikasi dengan menghitung hash ulang dan memakai public key
+```
+
+Keputusan sederhana:
+
+- Gunakan RSA + SHA-256 karena tersedia di OpenSSL PHP dan cukup untuk demonstrasi tanda tangan digital.
+- Private key disimpan terenkripsi di database dan tidak ditampilkan ke pengguna lain.
+- Signature disisipkan pada metadata PDF agar tetap berada di dalam file PDF.
+- Jika isi PDF berubah, hash berbeda dan hasil verifikasi harus **invalid**.
+- Verifikasi oleh StudentVault adalah target wajib. Dukungan pembaca PDF pihak ketiga hanya bonus bila waktu memungkinkan.
+
+---
+
 # 24. Storage Requirements
 
 Encrypted files disimpan di private storage.
@@ -1069,6 +1098,8 @@ shared_folder_invitations
 shared_folder_memberships
 shared_folder_notes
 shared_folder_files
+user_signing_keys
+pdf_signatures
 ```
 
 Relationships:
@@ -1104,6 +1135,8 @@ SharedFolder
 ```
 
 Shared Folder memerlukan tabel untuk folder, undangan, keanggotaan, relasi note, dan relasi file. Relasi item harus unik per folder/resource dan dihapus saat resource masuk Trash atau keanggotaan kontributor berakhir.
+
+`user_signing_keys` menyimpan public key dan private key terenkripsi milik user. `pdf_signatures` menyimpan file PDF, hash, signature, dan waktu tanda tangan. Private key tidak disimpan di PDF atau ditampilkan ke user lain.
 
 ---
 
@@ -1158,6 +1191,14 @@ Jika decryption atau integrity verification gagal, aplikasi tidak boleh mengemba
 ### SR-11 Shared Key Protection
 
 Kunci simetris untuk akses data privat harus dilindungi saat disimpan dan dienkripsi secara asimetris sebelum didistribusikan kepada peminta melalui saluran lain. Kunci mentah tidak boleh dikirim sebagai plaintext atau diekspos kepada pihak yang tidak berwenang.
+
+### SR-12 PDF Signing Key Protection
+
+Private key hanya boleh dipakai oleh pemilik file setelah login. Private key disimpan terenkripsi dan tidak boleh ditampilkan kepada pengguna lain.
+
+### SR-13 PDF Signature Verification
+
+Verifikasi menghitung ulang hash PDF dan memeriksa signature dengan public key. PDF yang berubah setelah ditandatangani harus dilaporkan tidak valid.
 
 ---
 
@@ -1498,51 +1539,30 @@ Status: **Completed — Assignment 2 (1.1–1.3 completed)**
 
 ---
 
-<!-- ## Phase 11 — Security Improvements
+## Phase 11 — PDF Digital Signatures (Assignment 3)
 
-- [ ] Laravel Policies
-- [ ] File detail page
-- [ ] Integrity status
-- [ ] Better upload validation
-- [ ] Error handling
-- [ ] Security review
-- [ ] Authorization testing -->
+Status: **Planned**
 
----
+### Bagian 1 — Key dan Database
 
-<!-- ## Phase 12 — Benchmark
+- [ ] Buat tabel key user dan data signature PDF
+- [ ] Generate pasangan RSA key jika user belum punya
+- [ ] Simpan private key terenkripsi; simpan public key untuk verifikasi
 
-Deferred until core application completion.
+### Bagian 2 — Sign PDF
 
-- [ ] BenchmarkService
-- [ ] AES benchmark
-- [ ] DES benchmark
-- [ ] RC4 benchmark
-- [ ] Repeated measurements
-- [ ] Encryption time
-- [ ] Decryption time
-- [ ] Throughput
-- [ ] Storage overhead
-- [ ] Integrity verification
-- [ ] Benchmark dashboard
-- [ ] Charts
-- [ ] Result interpretation -->
+- [ ] Hanya pemilik file PDF yang dapat menandatangani
+- [ ] Hash PDF dengan SHA-256, lalu sign memakai private key
+- [ ] Sisipkan hash, signature, dan public key ke metadata PDF
+- [ ] Tampilkan tombol Sign pada detail file PDF
 
----
+### Bagian 3 — Verifikasi dan Laporan
 
-<!-- ## Phase 13 — Finalization
+- [ ] Ambil metadata signature dari PDF dan verifikasi memakai public key
+- [ ] Tampilkan status: valid, invalid, atau belum ditandatangani
+- [ ] Test PDF asli valid, PDF yang diubah invalid, dan user lain ditolak
+- [ ] Tulis laporan 2 halaman: kebutuhan, desain singkat, dan risiko perubahan PDF atau kebocoran private key
 
-- [ ] Responsive testing
-- [ ] UI polish
-- [ ] Functional testing
-- [ ] Security testing
-- [ ] Cross-user authorization testing
-- [ ] Final documentation
-- [ ] Screenshots
-- [ ] Demo preparation
-- [ ] Final report -->
-
----
 
 # 34. Definition of Done
 
@@ -1592,6 +1612,16 @@ StudentVault dianggap selesai ketika:
 - [x] Data yang disetujui dibagikan menggunakan kunci simetris yang dibuat pemilik.
 - [x] Kunci simetris yang didistribusikan melalui saluran lain telah dienkripsi secara asimetris dan disimpan secara aman di sistem.
 - [x] Hanya peminta yang disetujui dapat membuka resource terkait; penolakan atau pencabutan menghentikan akses.
+
+### PDF Digital Signatures
+
+- [ ] Pemilik PDF dapat membangkitkan pasangan key bila belum memilikinya.
+- [ ] Pemilik dapat menandatangani PDF dengan private key miliknya.
+- [ ] Hash, signature, dan public key tersimpan di dalam PDF tanpa menyimpan private key di PDF.
+- [ ] Aplikasi memverifikasi signature PDF asli sebagai valid dan melaporkan PDF yang dimodifikasi sebagai invalid.
+- [ ] Guest dan pengguna selain pemilik tidak dapat memakai private key atau menandatangani file milik pengguna lain.
+- [ ] Private key tersimpan terenkripsi dan tidak ditampilkan kepada pengguna lain.
+- [ ] Verifikasi oleh pembaca PDF pihak ketiga dikerjakan hanya jika waktu memungkinkan.
 
 ### Productivity
 
