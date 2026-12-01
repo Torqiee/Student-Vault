@@ -1,0 +1,27 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Poppins;}{\f1 Arial;}}
+\paperw12240\paperh15840\margl1224\margr1224\margt1080\margb1080
+\viewkind4\uc1\pard\sa120\sl276\slmult1\f0\fs21\cf1
+\qc\b\fs38 Laporan Teknis StudentVault: Berbagi Data\line and Akses Privat\b0\fs21\par
+\qc\fs16 A. Toriq Azhar - 5054251047 | Pranaja Adyatama Budiman - 5054251009 | Fauzan Tamma Harish K - 5054251035\fs21\par\par
+\ql\b\fs26 1. Skenario StudentVault\b0\fs21\par
+StudentVault menyimpan catatan, file kuliah, dan data pribadi secara privat. Dalam kegiatan akademik, pengguna terkadang perlu bekerja bersama teman satu kelompok, tetapi pada kondisi lain hanya perlu membagikan satu data tertentu. Karena kebutuhan tersebut berbeda, StudentVault menyediakan dua fitur berbagi yang saling melengkapi: \b Shared Folder\b0  dan \b Akses Data Privat\b0 .\par
+\b\fs26 2. Shared Folder\b0\fs21\par
+Shared Folder adalah ruang kerja privat untuk beberapa pengguna. Satu folder memiliki satu owner. Owner dapat membuat folder, mengundang pengguna melalui email akun yang telah terdaftar, dan mengelola anggota folder. Penerima undangan harus login lalu memilih \b Accept\b0  atau \b Decline\b0 ; tautan email saja tidak memberikan akses.\par
+Setelah menjadi anggota aktif, pengguna dapat memasukkan Notes atau Files miliknya sendiri ke folder. Semua anggota aktif dapat membaca note dan mengunduh file dalam folder, termasuk kontribusi anggota lain. Namun, anggota tidak dapat mengubah atau menghapus resource asli milik pengguna lain. Owner dapat menghapus anggota atau mencabut undangan, sedangkan anggota dapat keluar dari folder. Saat akses dihentikan, akses ke folder langsung berhenti tetapi file dan note asli tidak ikut terhapus.\par
+\b 2.1 Contoh Alur\b0\par
+\qc\b Owner membuat folder -> mengundang anggota -> anggota menerima undangan -> anggota menambahkan file/note -> anggota aktif membaca atau mengunduh isi folder\b0\ql\par
+\b\fs26 3. Akses Data Privat\b0\fs21\par
+Akses Data Privat digunakan ketika seseorang hanya membutuhkan satu data privat, misalnya satu dokumen atau gambar milik pengguna lain. Fitur ini tidak membuka seluruh Personal Vault, seluruh File Vault, ataupun seluruh isi Shared Folder milik pemilik data. Peminta memasukkan email pemilik, jenis data, dan ID resource yang ingin diakses. Pemilik kemudian dapat \b approve\b0 , \b decline\b0 , atau \b revoke\b0  akses tersebut.\par
+Jika pemilik menyetujui, sistem menyiapkan kunci untuk resource yang disetujui. Kunci ini dipakai hanya untuk resource tersebut, sehingga izin untuk satu file tidak berlaku bagi file lain. Peminta baru dapat membuka resource setelah status permintaan approved dan sistem memverifikasi bahwa akun yang login adalah peminta yang benar.\par
+\b 3.1 Contoh Alur\b0\par
+\qc\b Peminta memilih satu data -> mengirim request -> pemilik menyetujui / menolak -> kunci aman dikirim -> peminta membuka data yang disetujui\b0\ql\par
+\b\fs26 4. Pengelolaan Kunci dan Keamanan\b0\fs21\par
+Untuk Akses Data Privat, setiap resource yang dibagikan menggunakan kunci simetris AES-256. Kunci ini dapat dianggap sebagai kunci satu loker: hanya membuka satu data, bukan seluruh data pengguna. Kunci disimpan dalam keadaan terenkripsi di database.\par
+Saat data disetujui, kunci AES-256 tidak dikirim sebagai teks biasa. Sistem mengenkripsi kunci tersebut memakai public key RSA milik peminta dengan RSA-OAEP dan SHA-256. Hanya private key peminta yang dapat membuka kunci tersebut. Private key juga disimpan terenkripsi dan tidak ditampilkan pada halaman aplikasi.\par
+Pada kedua fitur, pengguna harus login dan melewati pemeriksaan izin sebelum data didekripsi. Pada Shared Folder, sistem memeriksa owner atau status keanggotaan aktif. Pada Akses Data Privat, sistem memeriksa pemilik, peminta, jenis resource, ID resource, dan status request. Menebak ID folder, file, atau request tidak cukup untuk memperoleh akses.\par
+\b\fs26 5. Perbedaan Kedua Fitur\b0\fs21\par
+Shared Folder cocok untuk kerja kelompok karena beberapa anggota dapat melihat kumpulan note dan file dalam satu folder. Akses Data Privat cocok untuk izin khusus pada satu resource privat. Jadi, Shared Folder mengatur \b ruang kerja bersama\b0 , sedangkan Akses Data Privat mengatur \b izin pada satu data tertentu\b0 .\par
+\b\fs26 6. Kesimpulan\b0\fs21\par
+Kedua fitur membuat StudentVault dapat mendukung dua cara berbagi data tanpa mengurangi privasi. Pengguna dapat bekerja bersama melalui Shared Folder, tetapi tetap dapat membagikan satu dokumen sensitif secara terbatas melalui Akses Data Privat. Owner tetap mengendalikan siapa yang menerima akses dan dapat mencabutnya kapan saja.\par
+}

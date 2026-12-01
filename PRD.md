@@ -1565,7 +1565,7 @@ Status: **Completed — Assignment 3 (Bagian 1–3)**
 
 
 # 34. Definition of Done
-
+      
 StudentVault dianggap selesai ketika:
 
 ### Authentication

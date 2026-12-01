@@ -6,7 +6,7 @@
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">Trash</h1>
                 <p class="mt-1 text-sm text-slate-500">Restore an item or delete it forever.</p>
             </div>
-            <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Dashboard</a>
+            <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><x-icon name="arrow-left" class="mr-1" /> Dashboard</a>
         </div>
     </x-slot>
 
@@ -21,7 +21,7 @@
         <div class="grid gap-6 lg:grid-cols-2">
             <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="trash-notes-heading">
                 <div class="flex items-center gap-3 border-b border-slate-100 px-6 py-5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><i class="fa-solid fa-note-sticky"></i></span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><x-icon name="notebook-pen" /></span>
                     <h2 id="trash-notes-heading" class="text-lg font-semibold text-slate-900">Deleted Notes</h2>
                     <span class="ml-auto rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ $notes->count() }}</span>
                 </div>
@@ -41,7 +41,7 @@
                     </div>
                 @empty
                     <div class="px-6 py-12 text-center">
-                        <i class="fa-regular fa-note-sticky text-2xl text-slate-300" aria-hidden="true"></i>
+                        <x-icon name="notebook" class="text-2xl text-slate-300" />
                         <p class="mt-3 font-medium text-slate-800">No deleted notes.</p>
                         <p class="mt-1 text-sm text-slate-500">Notes you move to Trash will appear here.</p>
                     </div>
@@ -50,7 +50,7 @@
 
             <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="trash-files-heading">
                 <div class="flex items-center gap-3 border-b border-slate-100 px-6 py-5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><i class="fa-solid fa-folder-closed"></i></span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><x-icon name="file-lock" /></span>
                     <h2 id="trash-files-heading" class="text-lg font-semibold text-slate-900">Deleted Files</h2>
                     <span class="ml-auto rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ $files->count() }}</span>
                 </div>
@@ -70,7 +70,7 @@
                     </div>
                 @empty
                     <div class="px-6 py-12 text-center">
-                        <i class="fa-regular fa-folder-open text-2xl text-slate-300" aria-hidden="true"></i>
+                        <x-icon name="folder-open" class="text-2xl text-slate-300" />
                         <p class="mt-3 font-medium text-slate-800">No deleted files.</p>
                         <p class="mt-1 text-sm text-slate-500">Files you move to Trash will appear here.</p>
                     </div>

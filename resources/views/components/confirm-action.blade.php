@@ -20,7 +20,7 @@
 <x-modal :name="$name" max-width="md" focusable>
     <div class="p-6">
         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600" aria-hidden="true">
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <x-icon name="triangle-alert" />
         </div>
 
         <h2 class="mt-5 text-lg font-semibold text-slate-900">{{ $title }}</h2>

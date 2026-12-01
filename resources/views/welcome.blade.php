@@ -63,7 +63,7 @@
                                 Read the
                                 <a href="https://laravel.com/docs" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-primary-700 dark:text-primary-300 ml-1">
                                     <span>Documentation</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    <x-icon name="external-link" />
                                 </a>
                             </span>
                         </li>
@@ -77,7 +77,7 @@
                                 Watch video tutorials at
                                 <a href="https://laracasts.com" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-primary-700 dark:text-primary-300 ml-1">
                                     <span>Laracasts</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    <x-icon name="external-link" />
                                 </a>
                             </span>
                         </li>
@@ -94,13 +94,13 @@
                         v{{ app()->version() }}
                         <a href="https://github.com/laravel/framework/blob/13.x/CHANGELOG.md" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-primary-700 dark:text-primary-300 ml-1">
                             <span>View changelog</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <x-icon name="external-link" />
                         </a>
                     </p>
                 </div>
                 <div class="bg-primary-50 dark:bg-primary-950 relative lg:-ml-px -mb-px lg:mb-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg aspect-[335/364] lg:aspect-auto w-full lg:w-[438px] shrink-0 overflow-hidden">
                     <div class="flex h-full items-center justify-center text-primary-700 dark:text-primary-300" role="img" aria-label="StudentVault">
-                        <i class="fa-solid fa-shield-halved text-8xl" aria-hidden="true"></i>
+                        <x-icon name="shield-check" class="text-8xl" />
                     </div>
                     <div class="absolute inset-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"></div>
                 </div>

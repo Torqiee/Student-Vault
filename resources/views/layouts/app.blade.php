@@ -15,7 +15,7 @@
         <div class="min-w-0 flex-1 lg:pl-64">
             <div class="flex h-16 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6 lg:hidden">
                 <button type="button" @click="sidebarOpen = true" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-700" aria-label="Open navigation" aria-controls="app-sidebar" :aria-expanded="sidebarOpen.toString()">
-                    <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+                    <x-icon name="menu" class="text-lg" />
                 </button>
                 <a href="{{ route('dashboard') }}" class="text-base font-bold tracking-tight text-primary-700">StudentVault</a>
             </div>

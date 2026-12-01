@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h1 class="text-2xl font-bold text-slate-900">Shared folder invitations</h1>
-            <a href="{{ route('shared-folders.index') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Shared Folders</a>
+            <a href="{{ route('shared-folders.index') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><x-icon name="arrow-left" class="mr-1" /> Shared Folders</a>
         </div>
     </x-slot>
     <div class="mx-auto max-w-4xl space-y-4 px-4 py-8 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@
             </article>
         @empty
             <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-                <i class="fa-regular fa-envelope text-2xl text-slate-300" aria-hidden="true"></i>
+                <x-icon name="mail-open" class="text-2xl text-slate-300" />
                 <p class="mt-3 font-medium text-slate-800">No pending invitations.</p>
             </div>
         @endforelse

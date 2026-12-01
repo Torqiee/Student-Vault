@@ -9,7 +9,7 @@
                 href="{{ route('notes.index') }}"
                 class="text-sm text-gray-600 hover:text-gray-900"
             >
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back to Notes
+                <x-icon name="arrow-left" class="mr-1" /> Back to Notes
             </a>
         </div>
     </x-slot>

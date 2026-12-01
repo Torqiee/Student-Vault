@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-xl font-semibold text-slate-900">{{ $note->title }}</h1>
-            <a href="{{ route('shared-folders.show', $sharedFolder) }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> {{ $sharedFolder->name }}</a>
+            <a href="{{ route('shared-folders.show', $sharedFolder) }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><x-icon name="arrow-left" class="mr-1" /> {{ $sharedFolder->name }}</a>
         </div>
     </x-slot>
     <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <div><h1 class="text-2xl font-bold text-slate-900">Courses</h1><p class="mt-1 text-sm text-slate-500">Organize notes and files by subject or project.</p></div>
-            <a href="{{ route('courses.create') }}" class="rounded-lg bg-primary-700 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-800"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> New Course</a>
+            <a href="{{ route('courses.create') }}" class="rounded-lg bg-primary-700 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-800"><x-icon name="plus" class="mr-1" /> New Course</a>
         </div>
     </x-slot>
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

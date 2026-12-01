@@ -20,12 +20,12 @@
                 <div class="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary-50" aria-hidden="true"></div>
                 <div class="absolute -bottom-24 -left-20 h-56 w-56 rounded-full border-[28px] border-primary-50" aria-hidden="true"></div>
                 <div class="relative z-10">
-                    <span class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-primary-50 text-3xl text-primary-700" aria-hidden="true"><i class="@yield('icon')"></i></span>
+                    <span class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-primary-50 text-3xl text-primary-700" aria-hidden="true"><x-icon :name="trim($__env->yieldContent('icon', 'shield-ban'))" /></span>
                     <p class="mt-8 text-sm font-extrabold uppercase tracking-[0.25em] text-primary-700">Error @yield('status')</p>
                     <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">@yield('headline')</h1>
                     <p class="mx-auto mt-4 max-w-md text-base leading-7 text-slate-500">@yield('message')</p>
                     <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-                        <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-2"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> {{ auth()->check() ? 'Go to dashboard' : 'Log in' }}</a>
+                        <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-2"><x-icon name="arrow-right" /> {{ auth()->check() ? 'Go to dashboard' : 'Log in' }}</a>
                         <a href="{{ url('/') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-2">Back to home</a>
                     </div>
                 </div>

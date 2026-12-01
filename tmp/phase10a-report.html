@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: Letter; margin: 0.85in 0.85in 0.75in; }
+    body { font-family: Poppins, Arial, sans-serif; color: #17243b; font-size: 10.5pt; line-height: 1.58; }
+    h1 { font-size: 19pt; line-height: 1.38; text-align: center; margin: 0 0 6px; font-weight: 700; }
+    .members { font-size: 8pt; text-align: center; margin: 0 0 28px; line-height: 1.45; }
+    h2 { font-size: 13pt; line-height: 1.35; margin: 20px 0 10px; font-weight: 700; }
+    h3 { font-size: 10.5pt; line-height: 1.35; margin: 17px 0 7px; font-weight: 700; }
+    p { margin: 0 0 14px; text-align: justify; }
+    ol { margin: 2px 0 14px 26px; padding-left: 18px; }
+    li { margin: 0 0 5px; padding-left: 5px; text-align: justify; }
+    .flow { margin: 11px 14px 16px; padding: 11px 16px; border-left: 3px solid #17243b; background: #f5f7fa; text-align: center; font-weight: 600; line-height: 1.7; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+  <h1>Laporan Teknis StudentVault: Private Data Access<br>and Key Management</h1>
+  <p class="members">A. Toriq Azhar – 5054251047 | Pranaja Adyatama Budiman – 5054251009 | Fauzan Tamma Harish K – 5054251035</p>
+
+  <h2>1. Skenario StudentVault</h2>
+  <p>StudentVault adalah aplikasi untuk menyimpan data akademik secara privat. Selain catatan dan file kuliah, pengguna dapat menyimpan data yang lebih sensitif, seperti dokumen identitas, gambar, dan berkas administrasi. Pada kondisi tertentu, pemilik data mungkin perlu memberikan akses kepada orang lain, misalnya saat teman membutuhkan salinan dokumen untuk keperluan kelompok atau administrasi.</p>
+  <p>Masalahnya, pemilik tidak boleh memberikan akses ke seluruh data pribadinya hanya karena ingin membagikan satu dokumen. Oleh karena itu, Phase 10A menyediakan fitur <i>Private Data Access and Key Management</i>. Fitur ini memungkinkan pengguna meminta akses ke <b>satu resource tertentu</b>, lalu pemilik dapat menyetujui, menolak, atau mencabut akses tersebut.</p>
+
+  <h3>1.1 Perbedaan dengan Shared Folder</h3>
+  <p>Phase 10A bukan fitur Shared Folder. Shared Folder digunakan ketika beberapa anggota bekerja dalam satu folder bersama. Sebaliknya, Phase 10A digunakan ketika seseorang hanya membutuhkan satu data privat milik pengguna lain. Dengan begitu, permintaan akses tidak otomatis membuka file, gambar, atau data lain milik pemilik.</p>
+
+  <h2>2. Alur Fitur</h2>
+  <p>Alur penggunaan fitur ini dibuat sederhana dari sisi pengguna.</p>
+  <div class="flow">Peminta memilih data tertentu → mengirim permintaan → pemilik menyetujui / menolak → sistem mengirim kunci aman → peminta membuka data yang disetujui</div>
+  <ol>
+    <li>Peminta sudah login ke StudentVault dan mengisi email pemilik, jenis data, serta ID data yang ingin diakses.</li>
+    <li>Sistem memastikan bahwa data tersebut benar ada, milik pemilik yang dituju, dan peminta tidak mengirim permintaan untuk datanya sendiri.</li>
+    <li>Pemilik melihat permintaan masuk. Pemilik dapat memilih <b>approve</b>, <b>decline</b>, atau kemudian <b>revoke</b> akses yang sudah diberikan.</li>
+    <li>Jika disetujui, sistem menyiapkan kunci untuk resource tersebut dan membungkusnya dengan public key RSA milik peminta.</li>
+    <li>Kunci yang sudah terenkripsi dapat dikirim melalui email atau saluran lain. Peminta kemudian memakai private key miliknya untuk membuka kunci tersebut dan mengakses resource yang diizinkan.</li>
+  </ol>
+
+  <h2>3. Pengelolaan Kunci</h2>
+  <p>Setiap data yang dibagikan memakai kunci simetris AES-256 sendiri. Kunci ini dapat dianggap seperti kunci untuk satu loker: hanya membuka satu data yang disetujui, bukan seluruh isi StudentVault. Kunci tersebut tidak disimpan dalam bentuk asli di database, tetapi dienkripsi terlebih dahulu menggunakan kunci aplikasi.</p>
+  <p>Saat data dibagikan, kunci AES-256 tidak dikirim secara terbuka. Sistem membuat atau menggunakan pasangan kunci RSA milik peminta. Public key peminta digunakan untuk mengenkripsi kunci AES-256 dengan RSA-OAEP dan SHA-256. Hanya private key peminta yang dapat membuka hasil enkripsi tersebut. Private key juga disimpan dalam keadaan terenkripsi dan tidak ditampilkan pada halaman aplikasi.</p>
+
+  <div class="page-break"></div>
+
+  <h2>4. Kontrol Akses dan Keamanan</h2>
+  <p>Fitur ini menerapkan beberapa pemeriksaan agar data privat tidak terbuka kepada orang yang salah.</p>
+  <ol>
+    <li><b>Autentikasi.</b> Pengguna harus login sebelum mengirim permintaan, memutuskan permintaan, atau membuka resource privat.</li>
+    <li><b>Izin per resource.</b> Akses diberikan berdasarkan kombinasi pemilik, peminta, jenis resource, dan ID resource. Jadi izin untuk satu file tidak berlaku untuk file lain.</li>
+    <li><b>Status permintaan.</b> Peminta hanya bisa membuka data jika status permintaannya <i>approved</i>. Status <i>pending</i>, <i>declined</i>, dan <i>revoked</i> tidak memberikan akses.</li>
+    <li><b>Distribusi kunci aman.</b> Kunci simetris dibungkus menggunakan public key peminta sebelum dikirim lewat email atau saluran lain. Kunci asli tidak muncul pada URL, log, atau halaman pengguna lain.</li>
+    <li><b>Pencabutan akses.</b> Saat pemilik memilih revoke, status akses diubah menjadi revoked dan salinan kunci terenkripsi pada request dihapus. Untuk file yang tidak lagi dibagikan kepada siapa pun, salinan ciphertext khusus berbagi juga dapat dibersihkan.</li>
+  </ol>
+
+  <h2>5. Analisis Sederhana</h2>
+  <p>Risiko pertama adalah seseorang mencoba membuka data sebelum pemilik menyetujui permintaan. Risiko ini ditangani dengan pengecekan status request; request yang masih pending atau sudah ditolak tidak dapat digunakan untuk mengambil data maupun kunci.</p>
+  <p>Risiko kedua adalah pengguna lain mencoba memakai ID request atau ID file milik orang lain. Sistem mencocokkan peminta yang sedang login dengan peminta pada request, lalu mencocokkan jenis dan ID resource. Karena itu, mengetahui ID saja tidak cukup untuk membuka data.</p>
+  <p>Risiko ketiga adalah kunci bocor ketika dikirim lewat email atau WhatsApp. Kunci yang dikirim sudah dienkripsi menggunakan public key peminta, sehingga penerima lain tidak dapat langsung menggunakannya. Risiko yang masih tersisa adalah kompromi penuh terhadap server dan APP_KEY aplikasi, karena private key pengguna disimpan terenkripsi oleh server. Risiko ini dapat dikurangi pada pengembangan selanjutnya dengan penyimpanan kunci khusus atau perlindungan tambahan berbasis password pengguna.</p>
+
+  <h2>6. Kesimpulan</h2>
+  <p>Phase 10A membuat StudentVault dapat membagikan data privat secara lebih terkontrol. Pemilik tetap menentukan siapa yang memperoleh akses, data yang dibagikan hanya satu resource tertentu, dan akses dapat dicabut kapan saja. Penggunaan kunci AES-256 untuk data serta RSA-OAEP untuk distribusi kunci membuat data dan kunci tidak dikirim sebagai plaintext.</p>
+</body>
+</html>

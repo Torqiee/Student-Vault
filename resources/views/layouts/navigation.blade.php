@@ -19,7 +19,7 @@
             StudentVault.
         </a>
         <button type="button" @click="sidebarOpen = false" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Close navigation">
-            <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+            <x-icon name="x" class="text-lg" />
         </button>
     </div>
 
@@ -27,7 +27,7 @@
         <form method="GET" action="{{ route('search.index') }}" class="pb-1">
             <label for="navigation-search" class="sr-only">Search your vault</label>
             <div class="relative">
-                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400" aria-hidden="true">⌕</span>
+                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400" aria-hidden="true"><x-icon name="search" /></span>
                 <input
                     id="navigation-search"
                     type="search"
@@ -40,31 +40,31 @@
         </form>
 
         <div>
-            <a href="{{ route('dashboard') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-primary-50 text-primary-700' => request()->routeIs('dashboard'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('dashboard')]) @if(request()->routeIs('dashboard')) aria-current="page" @endif><i class="fa-solid fa-house w-5 text-center" aria-hidden="true"></i> Dashboard</a>
+            <a href="{{ route('dashboard') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-primary-50 text-primary-700' => request()->routeIs('dashboard'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('dashboard')]) @if(request()->routeIs('dashboard')) aria-current="page" @endif><x-icon name="layout-dashboard" class="text-lg" /> Dashboard</a>
         </div>
 
         <!-- My Space -->
         <div class="space-y-1">
             <p class="px-4 pb-2 text-xs font-bold uppercase tracking-widest text-slate-400">My Space</p>
-            <a href="{{ route('notes.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('notes.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('notes.*')]) @if(request()->routeIs('notes.*')) aria-current="page" @endif><i class="fa-solid fa-note-sticky w-5 text-center" aria-hidden="true"></i> Notes</a>
-            <a href="{{ route('vault.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('vault.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('vault.*')]) @if(request()->routeIs('vault.*')) aria-current="page" @endif><i class="fa-solid fa-folder-closed w-5 text-center" aria-hidden="true"></i> Files</a>
-            <a href="{{ route('courses.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('courses.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('courses.*')]) @if(request()->routeIs('courses.*')) aria-current="page" @endif><i class="fa-solid fa-graduation-cap w-5 text-center" aria-hidden="true"></i> Courses</a>
-            <a href="{{ route('shared-folders.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('shared-folders.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('shared-folders.*')]) @if(request()->routeIs('shared-folders.*')) aria-current="page" @endif><i class="fa-solid fa-people-group w-5 text-center" aria-hidden="true"></i> Shared Folders</a>
-            <a href="{{ route('starred.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('starred.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('starred.*')]) @if(request()->routeIs('starred.*')) aria-current="page" @endif><i class="fa-solid fa-star w-5 text-center" aria-hidden="true"></i> Starred</a>
+            <a href="{{ route('notes.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('notes.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('notes.*')]) @if(request()->routeIs('notes.*')) aria-current="page" @endif><x-icon name="notebook-pen" class="text-lg" /> Notes</a>
+            <a href="{{ route('vault.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('vault.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('vault.*')]) @if(request()->routeIs('vault.*')) aria-current="page" @endif><x-icon name="file-lock" class="text-lg" /> Files</a>
+            <a href="{{ route('courses.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('courses.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('courses.*')]) @if(request()->routeIs('courses.*')) aria-current="page" @endif><x-icon name="graduation-cap" class="text-lg" /> Courses</a>
+            <a href="{{ route('shared-folders.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('shared-folders.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('shared-folders.*')]) @if(request()->routeIs('shared-folders.*')) aria-current="page" @endif><x-icon name="users-round" class="text-lg" /> Shared Folders</a>
+            <a href="{{ route('starred.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('starred.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('starred.*')]) @if(request()->routeIs('starred.*')) aria-current="page" @endif><x-icon name="star" class="text-lg" /> Starred</a>
         </div>
         
         <!-- Personal -->
         <div class="space-y-1">
             <p class="px-4 pb-2 text-xs font-bold uppercase tracking-widest text-slate-400">Personal</p>
-            <a href="{{ route('personal-vault.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('personal-vault.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('personal-vault.*')]) @if(request()->routeIs('personal-vault.*')) aria-current="page" @endif><i class="fa-solid fa-lock w-5 text-center" aria-hidden="true"></i> Personal Vault</a>
-            <a href="{{ route('private-access.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('private-access.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('private-access.*')]) @if(request()->routeIs('private-access.*')) aria-current="page" @endif><i class="fa-solid fa-key w-5 text-center" aria-hidden="true"></i> Access requests</a>
-            <a href="{{ route('trash.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('trash.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('trash.*')]) @if(request()->routeIs('trash.*')) aria-current="page" @endif><i class="fa-solid fa-trash-can w-5 text-center" aria-hidden="true"></i> Trash</a>
+            <a href="{{ route('personal-vault.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('personal-vault.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('personal-vault.*')]) @if(request()->routeIs('personal-vault.*')) aria-current="page" @endif><x-icon name="vault" class="text-lg" /> Personal Vault</a>
+            <a href="{{ route('private-access.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('private-access.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('private-access.*')]) @if(request()->routeIs('private-access.*')) aria-current="page" @endif><x-icon name="key-round" class="text-lg" /> Access requests</a>
+            <a href="{{ route('trash.index') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('trash.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('trash.*')]) @if(request()->routeIs('trash.*')) aria-current="page" @endif><x-icon name="trash-2" class="text-lg" /> Trash</a>
         </div>
 
         <!-- Account -->
         <div class="space-y-1">
             <p class="px-4 pb-2 text-xs font-bold uppercase tracking-widest text-slate-400">Account</p>
-            <a href="{{ route('profile.edit') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('profile.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('profile.*')]) @if(request()->routeIs('profile.*')) aria-current="page" @endif><i class="fa-solid fa-user w-5 text-center" aria-hidden="true"></i> Profile</a>
+            <a href="{{ route('profile.edit') }}" @class(['flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition', 'bg-primary-50 text-primary-700' => request()->routeIs('profile.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' => ! request()->routeIs('profile.*')]) @if(request()->routeIs('profile.*')) aria-current="page" @endif><x-icon name="circle-user-round" class="text-lg" /> Profile</a>
         </div>
     </nav>
 
