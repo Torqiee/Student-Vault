@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use RuntimeException;
+use App\Services\Vault\PdfSignatureVerificationService;
 
 class VaultFileController extends Controller
 {
@@ -98,14 +99,46 @@ class VaultFileController extends Controller
         return redirect()->route('vault.index')->with('success', 'File securely stored.');
     }
 
-    public function show(Request $request, VaultFile $vaultFile): View
-    {
-        abort_unless($vaultFile->user_id === $request->user()->id, 403);
 
-        $vaultFile->load(['course', 'pdfSignature']);
+public function show(
+    Request $request,
+    VaultFile $vaultFile,
+    FileVaultService $vault,
+    PdfSignatureVerificationService $verification
+): View {
+    abort_unless($vaultFile->user_id === $request->user()->id, 403);
 
-        return view('vault.show', compact('vaultFile'));
+    $vaultFile->load(['course', 'pdfSignature']);
+
+    $signatureVerification = null;
+
+    if ($vaultFile->isPdf()) {
+        try {
+            $pdf = $vault->decrypt($vaultFile);
+
+            $signatureVerification = $verification->verify(
+                $vaultFile,
+                $pdf
+            );
+
+            unset($pdf);
+        } catch (RuntimeException $exception) {
+            report($exception);
+
+            $signatureVerification = [
+                'status' => 'invalid',
+                'message' => 'Unable to verify this PDF because its contents failed integrity or decryption checks.',
+                'signed_at' => null,
+            ];
+        }
     }
+
+    return view(
+        'vault.show',
+        compact('vaultFile', 'signatureVerification')
+    );
+}
+
 
     public function download(
         Request $request,

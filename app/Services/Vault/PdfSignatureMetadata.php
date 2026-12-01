@@ -30,6 +30,99 @@ class PdfSignatureMetadata
         return str_contains(substr($contents, 0, 1024), '%PDF-');
     }
 
+
+/**
+ * Extract StudentVault signature metadata from a signed PDF.
+ *
+ * Returns null when the PDF has no StudentVault signature metadata.
+ *
+ * @return array{
+ *     hash: string,
+ *     signature: string,
+ *     public_key: string,
+ *     algorithm: string,
+ *     signed_at: string,
+ *     signed_length: int
+ * }|null
+ */
+public function extract(string $pdf): ?array
+{
+    if (! $this->isPdf($pdf)) {
+        throw new RuntimeException('File is not a PDF document.');
+    }
+
+    $hasSignatureMetadata = preg_match(
+        '/\/(?:SVSignature|SVDocumentHash|SVPublicKey|SVSignatureAlgorithm|SVSignedLength|SVSignedAt)\b/',
+        $pdf
+    ) === 1;
+
+    if (! $hasSignatureMetadata) {
+        return null;
+    }
+
+    $trailer = $this->readLastTrailer($pdf);
+
+    if (! preg_match(
+        '/\/Info\s+(\d+)\s+(\d+)\s+R\b/',
+        $trailer['dictionary'],
+        $infoMatch
+    )) {
+        throw new RuntimeException('PDF signature metadata reference not found.');
+    }
+
+    $objectNumber = preg_quote($infoMatch[1], '/');
+    $generation = preg_quote($infoMatch[2], '/');
+
+    $objectPattern = '/(?:^|[\r\n])\s*'
+        .$objectNumber.'\s+'.$generation.'\s+obj\b(.*?)\bendobj\b/s';
+
+    if (! preg_match($objectPattern, $pdf, $objectMatch)) {
+        throw new RuntimeException('PDF signature metadata object not found.');
+    }
+
+    $dictionary = $objectMatch[1];
+
+    $readHex = function (string $key) use ($dictionary): string {
+        $pattern = '/\/'.preg_quote($key, '/').'\s*<([0-9A-Fa-f\s]+)>/';
+
+        if (! preg_match($pattern, $dictionary, $match)) {
+            throw new RuntimeException('Incomplete PDF signature metadata.');
+        }
+
+        $hex = preg_replace('/\s+/', '', $match[1]);
+
+        if ($hex === '' || strlen($hex) % 2 !== 0) {
+            throw new RuntimeException('Invalid PDF signature metadata encoding.');
+        }
+
+        $decoded = hex2bin($hex);
+
+        if ($decoded === false) {
+            throw new RuntimeException('Unable to decode PDF signature metadata.');
+        }
+
+        return $decoded;
+    };
+
+    if (! preg_match(
+        '/\/'.preg_quote(self::SIGNED_LENGTH_KEY, '/').'\s+(\d+)\b/',
+        $dictionary,
+        $lengthMatch
+    )) {
+        throw new RuntimeException('Signed PDF length not found.');
+    }
+
+    return [
+        'hash' => $readHex(self::HASH_KEY),
+        'signature' => $readHex(self::SIGNATURE_KEY),
+        'public_key' => $readHex(self::PUBLIC_KEY_KEY),
+        'algorithm' => $readHex(self::ALGORITHM_KEY),
+        'signed_at' => $readHex(self::SIGNED_AT_KEY),
+        'signed_length' => (int) $lengthMatch[1],
+    ];
+}
+
+
     /**
      * @param  array{hash: string, signature: string, public_key: string, algorithm: string, signed_at: string}  $metadata
      */

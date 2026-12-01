@@ -1541,7 +1541,7 @@ Status: **Completed — Assignment 2 (1.1–1.3 completed)**
 
 ## Phase 11 — PDF Digital Signatures (Assignment 3)
 
-Status: **Planned**
+Status: **Completed — Assignment 3 (Bagian 1–3)**
 
 ### Bagian 1 — Key dan Database
 
@@ -1558,10 +1558,10 @@ Status: **Planned**
 
 ### Bagian 3 — Verifikasi dan Laporan
 
-- [ ] Ambil metadata signature dari PDF dan verifikasi memakai public key
-- [ ] Tampilkan status: valid, invalid, atau belum ditandatangani
-- [ ] Test PDF asli valid, PDF yang diubah invalid, dan user lain ditolak
-- [ ] Tulis laporan 2 halaman: kebutuhan, desain singkat, dan risiko perubahan PDF atau kebocoran private key
+- [x] Ambil metadata signature dari PDF dan verifikasi memakai public key
+- [x] Tampilkan status: valid, invalid, atau belum ditandatangani
+- [x] Test PDF asli valid, PDF yang diubah invalid, dan user lain ditolak
+- [x] Tulis laporan 2 halaman: kebutuhan, desain singkat, dan risiko perubahan PDF atau kebocoran private key
 
 
 # 34. Definition of Done
@@ -1615,13 +1615,13 @@ StudentVault dianggap selesai ketika:
 
 ### PDF Digital Signatures
 
-- [ ] Pemilik PDF dapat membangkitkan pasangan key bila belum memilikinya.
-- [ ] Pemilik dapat menandatangani PDF dengan private key miliknya.
-- [ ] Hash, signature, dan public key tersimpan di dalam PDF tanpa menyimpan private key di PDF.
-- [ ] Aplikasi memverifikasi signature PDF asli sebagai valid dan melaporkan PDF yang dimodifikasi sebagai invalid.
-- [ ] Guest dan pengguna selain pemilik tidak dapat memakai private key atau menandatangani file milik pengguna lain.
-- [ ] Private key tersimpan terenkripsi dan tidak ditampilkan kepada pengguna lain.
-- [ ] Verifikasi oleh pembaca PDF pihak ketiga dikerjakan hanya jika waktu memungkinkan.
+- [x] Pemilik PDF dapat membangkitkan pasangan key bila belum memilikinya.
+- [x] Pemilik dapat menandatangani PDF dengan private key miliknya.
+- [x] Hash, signature, dan public key tersimpan di dalam PDF tanpa menyimpan private key di PDF.
+- [x] Aplikasi memverifikasi signature PDF asli sebagai valid dan melaporkan PDF yang dimodifikasi sebagai invalid.
+- [x] Guest dan pengguna selain pemilik tidak dapat memakai private key atau menandatangani file milik pengguna lain.
+- [x] Private key tersimpan terenkripsi dan tidak ditampilkan kepada pengguna lain.
+- [ ] (Opsional) Verifikasi oleh pembaca PDF pihak ketiga.
 
 ### Productivity
 
