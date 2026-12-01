@@ -1551,10 +1551,10 @@ Status: **Planned**
 
 ### Bagian 2 — Sign PDF
 
-- [ ] Hanya pemilik file PDF yang dapat menandatangani
-- [ ] Hash PDF dengan SHA-256, lalu sign memakai private key
-- [ ] Sisipkan hash, signature, dan public key ke metadata PDF
-- [ ] Tampilkan tombol Sign pada detail file PDF
+- [x] Hanya pemilik file PDF yang dapat menandatangani
+- [x] Hash PDF dengan SHA-256, lalu sign memakai private key
+- [x] Sisipkan hash, signature, dan public key ke metadata PDF
+- [x] Tampilkan tombol Sign pada detail file PDF
 
 ### Bagian 3 — Verifikasi dan Laporan
 

@@ -111,9 +111,9 @@
 
                             <td class="p-4">
 
-                                <div class="font-medium text-slate-900">
+                                <a href="{{ route('vault.show', $file) }}" class="block font-medium text-slate-900 hover:text-primary-700 hover:underline">
                                     {{ $file->original_name }}
-                                </div>
+                                </a>
 
                                 <div class="text-sm text-slate-400">
                                     {{ $file->mime_type }}

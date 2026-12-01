@@ -133,6 +133,21 @@ class PrivateDataKeyService
     }
 
     /**
+     * Delete a stale recipient copy while keeping the resource key, so it can be rebuilt.
+     */
+    public function forgetSharedCopy(int $ownerId, string $resourceType, int $resourceId): void
+    {
+        $resourceKey = $this->resourceKeyRecord($ownerId, $resourceType, $resourceId);
+
+        if (! $resourceKey?->shared_stored_name) {
+            return;
+        }
+
+        Storage::disk('local')->delete(self::SHARED_COPY_DIRECTORY.$resourceKey->shared_stored_name);
+        $resourceKey->update(['shared_stored_name' => null]);
+    }
+
+    /**
      * Delete a resource key and any ciphertext copy that was encrypted with it.
      */
     public function forgetResourceKey(int $ownerId, string $resourceType, int $resourceId): void

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class VaultFile extends Model
@@ -51,6 +52,12 @@ class VaultFile extends Model
     public function sharedFolders(): BelongsToMany
     {
         return $this->belongsToMany(SharedFolder::class, 'shared_folder_files')->withTimestamps();
+    }
+
+    public function isPdf(): bool
+    {
+        return $this->mime_type === 'application/pdf'
+            && strtolower(pathinfo($this->original_name, PATHINFO_EXTENSION)) === 'pdf';
     }
 
     public function pdfSignature(): HasOne
