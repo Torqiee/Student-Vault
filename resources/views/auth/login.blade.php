@@ -15,7 +15,7 @@
             <a href="{{ url('/') }}" class="inline-flex items-center rounded-lg text-lg font-extrabold tracking-tight focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-4" aria-label="StudentVault home">
                 StudentVault.
             </a>
-            <span class="hidden items-center gap-2 text-sm font-medium text-slate-500 sm:inline-flex"><i class="fa-solid fa-lock text-primary-700" aria-hidden="true"></i> Your private academic workspace</span>
+            <span class="hidden items-center gap-2 text-sm font-medium text-slate-500 sm:inline-flex"><x-icon name="lock-keyhole" class="text-primary-700" /> Your private academic workspace</span>
         </header>
 
         <main class="flex flex-1 items-center justify-center py-10 sm:py-16">
@@ -34,7 +34,7 @@
                             <div>
                                 <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Email address</label>
                                 <div class="relative">
-                                    <i class="fa-solid fa-envelope pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                                    <x-icon name="mail" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus placeholder="you@university.edu" class="block w-full rounded-xl border-slate-300 py-3 pl-11 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-primary-700 focus:ring-primary-700" />
                                 </div>
                                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
@@ -47,7 +47,7 @@
                                     @endif
                                 </div>
                                 <div class="relative">
-                                    <i class="fa-solid fa-lock pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                                    <x-icon name="lock-keyhole" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="block w-full rounded-xl border-slate-300 py-3 pl-11 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-primary-700 focus:ring-primary-700" />
                                 </div>
                                 <x-input-error :messages="$errors->get('password')" class="mt-2" />
@@ -57,7 +57,7 @@
                                 Remember me
                             </label>
                             <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-primary-700/20 transition hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-2">
-                                Log in <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                                Log in <x-icon name="arrow-right" class="text-xs" />
                             </button>
                         </form>
 

@@ -9,7 +9,7 @@
             </div>
 
             <a href="{{ route('vault.index') }}" class="text-sm text-slate-600 hover:text-slate-900">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i>
+                <x-icon name="arrow-left" class="mr-1" />
                 Back to Files
             </a>
         </div>
@@ -101,7 +101,7 @@
                         <dd class="mt-2">
                             @if (($signatureVerification['status'] ?? 'not_signed') === 'valid')
                                 <span class="inline-flex items-center gap-1 rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">
-                                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                    <x-icon name="badge-check" />
                                     Valid
                                 </span>
 
@@ -113,7 +113,7 @@
 
                             @elseif (($signatureVerification['status'] ?? '') === 'invalid')
                                 <span class="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700">
-                                    <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                                    <x-icon name="badge-x" />
                                     Invalid
                                 </span>
 
@@ -150,7 +150,7 @@
                             type="submit"
                             class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
                         >
-                            <i class="fa-solid fa-signature mr-1" aria-hidden="true"></i>
+                            <x-icon name="signature" class="mr-1" />
                             Sign PDF
                         </button>
                     </form>

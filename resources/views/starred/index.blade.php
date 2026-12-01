@@ -13,7 +13,7 @@
 
         @if ($notes->isEmpty() && $files->isEmpty())
             <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-                <p class="text-4xl text-amber-400" aria-hidden="true"><i class="fa-regular fa-star"></i></p>
+                <p class="text-4xl text-amber-400" aria-hidden="true"><x-icon name="star" /></p>
                 <p class="mt-3 font-semibold text-slate-800">No starred resources yet.</p>
                 <p class="mt-2 text-sm text-slate-500">Star a note or file to keep it close at hand.</p>
                 <div class="mt-5 flex flex-wrap justify-center gap-3">

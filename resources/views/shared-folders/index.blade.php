@@ -6,7 +6,7 @@
                 <h1 class="mt-1 text-2xl font-bold text-slate-900">Shared Folders</h1>
                 <p class="mt-1 text-sm text-slate-500">Share selected notes and files with invited people.</p>
             </div>
-            <a href="{{ route('shared-folders.create') }}" class="rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"><i class="fa-solid fa-plus mr-2" aria-hidden="true"></i>Create folder</a>
+            <a href="{{ route('shared-folders.create') }}" class="rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"><x-icon name="plus" class="mr-2" />Create folder</a>
         </div>
     </x-slot>
 
@@ -17,7 +17,7 @@
             <section class="rounded-2xl border border-primary-200 bg-primary-50 p-5 sm:p-6" aria-labelledby="pending-heading">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div><h2 id="pending-heading" class="font-semibold text-slate-900">Invitations waiting for you</h2><p class="mt-1 text-sm text-slate-600">Choose which folders to join.</p></div>
-                    <a href="{{ route('shared-folders.invitations.index') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800">View invitations <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
+                    <a href="{{ route('shared-folders.invitations.index') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800">View invitations <x-icon name="arrow-right" class="ml-1" /></a>
                 </div>
             </section>
         @endif
@@ -27,7 +27,7 @@
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 @forelse ($ownedFolders as $folder)
                     <a href="{{ route('shared-folders.show', $folder) }}" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-primary-200 hover:shadow-md">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true"><i class="fa-solid fa-folder-closed"></i></span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true"><x-icon name="folder-key" /></span>
                         <h3 class="mt-4 truncate font-semibold text-slate-900">{{ $folder->name }}</h3>
                         <p class="mt-1 line-clamp-2 text-sm text-slate-500">{{ $folder->description ?: 'Invite friends and share selected resources.' }}</p>
                         <p class="mt-4 text-xs text-slate-500">{{ $folder->members_count }} members · {{ $folder->notes_count }} notes · {{ $folder->files_count }} files</p>
@@ -43,7 +43,7 @@
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 @forelse ($joinedFolders as $folder)
                     <a href="{{ route('shared-folders.show', $folder) }}" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-primary-200 hover:shadow-md">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true"><x-icon name="users-round" /></span>
                         <h3 class="mt-4 truncate font-semibold text-slate-900">{{ $folder->name }}</h3>
                         <p class="mt-1 text-sm text-slate-500">Owned by {{ $folder->owner->name }}</p>
                         <p class="mt-4 text-xs text-slate-500">{{ $folder->members_count }} members · {{ $folder->notes_count }} notes · {{ $folder->files_count }} files</p>

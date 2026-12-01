@@ -9,7 +9,7 @@
             </div>
 
             <a href="{{ route('notes.create') }}" class="inline-flex items-center justify-center rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-800">
-                <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> New Note
+                <x-icon name="plus" class="mr-1" /> New Note
             </a>
         </div>
     </x-slot>

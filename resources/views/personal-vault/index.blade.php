@@ -76,7 +76,7 @@
                 </article>
             @empty
                 <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-xl text-primary-700" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-xl text-primary-700" aria-hidden="true"><x-icon name="vault" /></div>
                     <h3 class="mt-4 text-lg font-semibold text-slate-900">Your Personal Vault is empty</h3>
                     <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">Add student information, contact details, emergency contacts, or identity details. Sensitive fields are encrypted automatically.</p>
                     <a href="{{ route('personal-vault.create') }}" class="mt-5 inline-flex rounded-lg bg-primary-700 px-4 py-2 font-medium text-white hover:bg-primary-800">Add your first entry</a>

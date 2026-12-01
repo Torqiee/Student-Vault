@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <a href="{{ route('shared-folders.index') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Shared Folders</a>
+                <a href="{{ route('shared-folders.index') }}" class="text-sm font-semibold text-primary-700 hover:text-primary-800"><x-icon name="arrow-left" class="mr-1" /> Shared Folders</a>
                 <h1 class="mt-2 text-2xl font-bold text-slate-900">{{ $sharedFolder->name }}</h1>
                 <p class="mt-1 text-sm text-slate-500">Owned by {{ $sharedFolder->owner->name }} · {{ $sharedFolder->members->count() + 1 }} people</p>
             </div>
@@ -22,7 +22,7 @@
 
         <div class="grid gap-6 lg:grid-cols-2">
             <section class="rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="shared-notes-heading">
-                <div class="border-b border-slate-100 px-6 py-5"><h2 id="shared-notes-heading" class="text-lg font-semibold text-slate-900"><i class="fa-solid fa-note-sticky mr-2 text-primary-700" aria-hidden="true"></i> Shared Notes</h2></div>
+                <div class="border-b border-slate-100 px-6 py-5"><h2 id="shared-notes-heading" class="text-lg font-semibold text-slate-900"><x-icon name="notebook-pen" class="mr-2 text-primary-700" /> Shared Notes</h2></div>
                 <div class="divide-y divide-slate-100">
                     @forelse ($notes as $note)
                         <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
@@ -46,7 +46,7 @@
             </section>
 
             <section class="rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="shared-files-heading">
-                <div class="border-b border-slate-100 px-6 py-5"><h2 id="shared-files-heading" class="text-lg font-semibold text-slate-900"><i class="fa-solid fa-folder-closed mr-2 text-primary-700" aria-hidden="true"></i> Shared Files</h2></div>
+                <div class="border-b border-slate-100 px-6 py-5"><h2 id="shared-files-heading" class="text-lg font-semibold text-slate-900"><x-icon name="file-lock" class="mr-2 text-primary-700" /> Shared Files</h2></div>
                 <div class="divide-y divide-slate-100">
                     @forelse ($files as $file)
                         <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
