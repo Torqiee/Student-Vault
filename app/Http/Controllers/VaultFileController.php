@@ -98,6 +98,15 @@ class VaultFileController extends Controller
         return redirect()->route('vault.index')->with('success', 'File securely stored.');
     }
 
+    public function show(Request $request, VaultFile $vaultFile): View
+    {
+        abort_unless($vaultFile->user_id === $request->user()->id, 403);
+
+        $vaultFile->load(['course', 'pdfSignature']);
+
+        return view('vault.show', compact('vaultFile'));
+    }
+
     public function download(
         Request $request,
         VaultFile $vaultFile,

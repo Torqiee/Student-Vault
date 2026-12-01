@@ -3,8 +3,10 @@
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NoteController;
+use App\Http\Controllers\PdfSignatureController;
 use App\Http\Controllers\PersonalVaultController;
 use App\Http\Controllers\PrivateDataAccessRequestController;
+use App\Http\Controllers\PrivateDataResourceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SharedFolderController;
@@ -15,7 +17,6 @@ use App\Http\Controllers\StarredController;
 use App\Http\Controllers\TrashController;
 use App\Http\Controllers\VaultFileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PrivateDataResourceController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -47,7 +48,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/vault', [VaultFileController::class, 'store'])->name('vault.store');
     Route::patch('/vault/{vaultFile}/course', [VaultFileController::class, 'updateCourse'])->name('vault.course.update');
     Route::patch('/vault/{vaultFile}/star', [VaultFileController::class, 'toggleStar'])->name('vault.star');
+    Route::get('/vault/{vaultFile}', [VaultFileController::class, 'show'])->whereNumber('vaultFile')->name('vault.show');
     Route::get('/vault/{vaultFile}/download', [VaultFileController::class, 'download'])->name('vault.download');
+    Route::post('/vault/{vaultFile}/sign', [PdfSignatureController::class, 'store'])->name('vault.sign');
     Route::delete('/vault/{vaultFile}', [VaultFileController::class, 'destroy'])->name('vault.destroy');
     Route::get('/personal-vault', [PersonalVaultController::class, 'index'])->name('personal-vault.index');
     Route::get('/personal-vault/create', [PersonalVaultController::class, 'create'])->name('personal-vault.create');

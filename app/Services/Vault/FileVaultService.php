@@ -29,13 +29,93 @@ class FileVaultService
     public function store(User $user, UploadedFile $file, string $category, ?int $courseId = null): VaultFile
     {
         $source = fopen($file->getRealPath(), 'rb');
-        $encryptedStream = fopen('php://temp/maxmemory:1048576', 'w+b');
 
-        if ($source === false || $encryptedStream === false) {
+        if ($source === false) {
             throw new RuntimeException('Unable to open uploaded file.');
         }
 
         $cipher = EncryptionPolicy::cipherFor($category);
+
+        try {
+            $stored = $this->writeEncrypted($source, $cipher);
+        } finally {
+            fclose($source);
+        }
+
+        try {
+            return $user->vaultFiles()->create([
+                'original_name' => $file->getClientOriginalName(),
+                'stored_name' => $stored['stored_name'],
+                'category' => $category,
+                'cipher' => $cipher,
+                'mime_type' => $file->getMimeType() ?? 'application/octet-stream',
+                'original_size' => $stored['size'],
+                'original_hash' => $stored['hash'],
+                'course_id' => $courseId,
+            ]);
+        } catch (\Throwable $exception) {
+            Storage::disk('local')->delete('vault/'.$stored['stored_name']);
+
+            throw $exception;
+        }
+    }
+
+    /**
+     * Replace a file's plaintext with new contents, encrypted under the same cipher.
+     *
+     * The previous ciphertext and any recipient copy are removed only after the new
+     * ciphertext and metadata have been saved, so a failure keeps the old file intact.
+     */
+    public function replaceContents(VaultFile $vaultFile, string $contents): void
+    {
+        $source = fopen('php://temp/maxmemory:1048576', 'w+b');
+
+        if ($source === false) {
+            throw new RuntimeException('Unable to prepare file contents.');
+        }
+
+        try {
+            fwrite($source, $contents);
+            rewind($source);
+            $stored = $this->writeEncrypted($source, $vaultFile->cipher);
+        } finally {
+            fclose($source);
+        }
+
+        $previousStoredName = $vaultFile->stored_name;
+
+        try {
+            $vaultFile->update([
+                'stored_name' => $stored['stored_name'],
+                'original_size' => $stored['size'],
+                'original_hash' => $stored['hash'],
+            ]);
+        } catch (\Throwable $exception) {
+            Storage::disk('local')->delete('vault/'.$stored['stored_name']);
+
+            throw $exception;
+        }
+
+        DB::afterCommit(function () use ($vaultFile, $previousStoredName): void {
+            Storage::disk('local')->delete('vault/'.$previousStoredName);
+            $this->privateDataKeyService->forgetSharedCopy($vaultFile->user_id, self::RESOURCE_TYPE, $vaultFile->id);
+        });
+    }
+
+    /**
+     * Encrypt a plaintext stream chunk by chunk into private storage.
+     *
+     * @param  resource  $source
+     * @return array{stored_name: string, hash: string, size: int}
+     */
+    private function writeEncrypted($source, string $cipher): array
+    {
+        $encryptedStream = fopen('php://temp/maxmemory:1048576', 'w+b');
+
+        if ($encryptedStream === false) {
+            throw new RuntimeException('Unable to prepare encrypted file.');
+        }
+
         $hash = hash_init('sha256');
         $size = 0;
         $storedName = Str::uuid()->toString().'.vault';
@@ -48,7 +128,7 @@ class FileVaultService
                 $chunk = fread($source, self::CHUNK_SIZE);
 
                 if ($chunk === false) {
-                    throw new RuntimeException('Unable to read uploaded file.');
+                    throw new RuntimeException('Unable to read file contents.');
                 }
 
                 if ($chunk === '') {
@@ -66,22 +146,12 @@ class FileVaultService
                 throw new RuntimeException('Unable to store encrypted file.');
             }
 
-            return $user->vaultFiles()->create([
-                'original_name' => $file->getClientOriginalName(),
-                'stored_name' => $storedName,
-                'category' => $category,
-                'cipher' => $cipher,
-                'mime_type' => $file->getMimeType() ?? 'application/octet-stream',
-                'original_size' => $size,
-                'original_hash' => hash_final($hash),
-                'course_id' => $courseId,
-            ]);
+            return ['stored_name' => $storedName, 'hash' => hash_final($hash), 'size' => $size];
         } catch (\Throwable $exception) {
             Storage::disk('local')->delete($path);
 
             throw $exception;
         } finally {
-            fclose($source);
             fclose($encryptedStream);
         }
     }
